@@ -266,7 +266,7 @@ def portfolio():
     cards = ''.join(obra_card(o) for o in OBRAS)
     return (head("Obras | Miletus Engenharia", "Projetos e supervisões da Miletus em pontes, contenções, edificações e barragens.", "") + header("", "Obras")
             + page_hero("Obras", "Obras", "Projetos e supervisões da Miletus em pontes, contenções, edificações e barragens.", "hero-piraque-1920.jpg")
-            + f'<section class="sec"><div class="wrap"><div class="ogrid">{cards}</div><div class="cta"><a class="btn" href="index.html#contato">Falar com um especialista</a></div></div></section>'
+            + f'<section class="sec plist"><div class="wrap"><div class="ogrid">{cards}</div><div class="cta"><a class="btn" href="index.html#contato">Falar com um especialista</a></div></div></section>'
             + footer(""))
 
 def ficha(o):

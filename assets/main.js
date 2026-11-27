@@ -164,3 +164,60 @@ setTimeout(() => {
     if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in');
   });
 }, 6000);
+
+// Navegacao dos carrosseis de cards no celular e tablet.
+document.querySelectorAll('.tiles5, .ogrid').forEach((track, groupIndex) => {
+  const cards = Array.from(track.children);
+  if (cards.length < 2) return;
+
+  const controls = document.createElement('div');
+  controls.className = 'card-pagination';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', track.matches('.tiles5') ? 'Escolher servio' : 'Escolher obra');
+  track.id ||= 'card-track-' + groupIndex;
+  track.after(controls);
+
+  function positions() {
+    const left = track.getBoundingClientRect().left;
+    const inset = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+    const limit = track.scrollWidth - track.clientWidth;
+    return cards.map(card => Math.max(0, Math.min(limit,
+      card.getBoundingClientRect().left - left + track.scrollLeft - inset)));
+  }
+
+  const buttons = cards.map((card, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', track.id);
+    button.setAttribute('aria-label', (i + 1) + ' de ' + cards.length + ': ' + card.querySelector('h3').textContent);
+    button.addEventListener('click', () => {
+      track.scrollTo({ left: positions()[i],
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    controls.append(button);
+    return button;
+  });
+
+  function update() {
+    const scrollable = track.scrollWidth > track.clientWidth + 1;
+    controls.hidden = !scrollable;
+    if (!scrollable) {
+      cards.forEach(card => card.classList.remove('is-current'));
+      return;
+    }
+    const stops = positions();
+    const current = stops.reduce((best, stop, i) =>
+      Math.abs(stop - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? i : best, 0);
+    buttons.forEach((button, i) => {
+      cards[i].classList.toggle('is-current', i === current);
+      if (i === current) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  }
+
+  track.addEventListener('scroll', update, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+  else window.addEventListener('resize', update);
+  update();
+});
+

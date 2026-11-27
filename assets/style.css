@@ -560,3 +560,31 @@ p,li{text-wrap:pretty}
 .more{transition:gap .5s ease,color .4s ease}
 .ocard:hover .more,.tile:hover .more{gap:10px}
 .tabs a{transition:color .5s ease,border-color .5s ease}
+
+/* Mobile: carrossel de cards no mesmo modelo da Proposta 2 */
+.card-pagination{display:none}
+@media (max-width:900px){
+  .tiles5,.ogrid{gap:16px;overflow-y:hidden;overscroll-behavior-x:contain;scroll-padding-inline:20px}
+  .tiles5>.tile,.ogrid>.ocard{flex-basis:86%;min-width:0}
+  .js :is(.tiles5,.ogrid)>.rv{opacity:1;transform:none}
+  .ogrid .ophoto{flex:1;display:flex;align-items:flex-end;min-height:clamp(280px,78vw,380px);aspect-ratio:auto}
+  .ogrid .otxt{position:relative;inset:auto;left:auto;right:auto;bottom:auto;width:100%;padding:24px 20px;transform:none}
+  .ogrid .otxt h3{font-size:clamp(21px,5.2vw,25px)}
+  .ogrid .ophoto .shade{background:linear-gradient(0deg,rgba(18,18,17,.92),rgba(18,18,17,.68) 55%,rgba(18,18,17,.14))}
+  .card-pagination:not([hidden]){display:flex;justify-content:center;align-items:center;margin-top:2px}
+  .card-pagination button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer}
+  .card-pagination button::after{content:"";width:16px;height:3px;border-radius:2px;background:#817e79;transition:width .2s ease,background-color .2s ease}
+  .card-pagination button[aria-current]::after{width:32px;background:#946b32}
+  /* pagina Obras: lista vertical, sem carrossel */
+  .plist .ogrid{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}
+}
+
+/* Celular estreito: numero e unidade sempre cabem no card, 5o card na linha inteira */
+@media (max-width:560px){
+  .ncards.n5{gap:8px}
+  .ncards.n5 .nc{padding:16px 12px;min-width:0}
+  .ncards.n5 .nc:last-child{grid-column:1/-1}
+  .ncards.n5 .nc b{font-size:clamp(19px,6.2vw,28px);white-space:nowrap}
+  .ncards.n5 .nc b i{font-size:1em;margin-left:.15em}
+  .ncards.n5 .nc span{font-size:12px}
+}
